@@ -1,10 +1,8 @@
-name: Publish Channel Finder
+name: Publish legacy Channel Finder redirect
 
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: '25 19 * * *'
   workflow_dispatch:
 
 permissions:
@@ -26,25 +24,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          repository: kyungso7/ignite-2026-learning-hub
-          ref: main
           persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /channel-library/index.html
-            /channels/.nojekyll
-            /channels/config.json
-            /channels/favicon.svg
-            /channels/src/
-            /channels/assets/
-            /channels/vendor/
-      - name: Stage public site
-        shell: bash
+      - name: Stage legacy redirect
         run: |
           mkdir site
-          cp -r channels/.nojekyll channels/config.json channels/favicon.svg channels/src channels/assets channels/vendor site/
-          sed 's|<html lang="ko">|<html lang="ko" data-catalog-base="/ignite-2026-learning-hub/channels/">|' channel-library/index.html > site/index.html
-          grep -q 'data-catalog-base=' site/index.html
+          cp index.html site/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
